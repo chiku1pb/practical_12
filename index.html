@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical 4 - Marwadi University College Website</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #fff;
+            color: #333;
+        }
+        /* Header */
+        .header {
+            background-color: #1a237e;
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            font-size: 22px;
+        }
+        .header nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
+        .header nav a:hover {
+            text-decoration: underline;
+        }
+        /* Banner */
+        .banner {
+            background-color: #283593;
+            color: white;
+            text-align: center;
+            padding: 50px 20px;
+        }
+        .banner h2 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        .banner p {
+            font-size: 16px;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        /* Section */
+        .section {
+            padding: 40px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .section h2 {
+            font-size: 24px;
+            color: #1a237e;
+            border-bottom: 3px solid #1a237e;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .section p, .section li {
+            font-size: 15px;
+            line-height: 1.8;
+            color: #444;
+        }
+        .section ul {
+            list-style: disc;
+            padding-left: 25px;
+        }
+        .section ol {
+            padding-left: 25px;
+        }
+        /* Vision and Mission side-by-side */
+        .vm-container {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+        .vm-box {
+            flex: 1;
+            min-width: 300px;
+            background-color: #f5f7ff;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 5px solid #1a237e;
+        }
+        .vm-box h3 {
+            color: #1a237e;
+            margin-bottom: 10px;
+            font-size: 20px;
+        }
+        /* PSO */
+        .pso-list {
+            counter-reset: pso;
+            list-style: none;
+            padding-left: 0;
+        }
+        .pso-list li {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .pso-list li::before {
+            counter-increment: pso;
+            content: "PSO " counter(pso) ": ";
+            font-weight: bold;
+            color: #1a237e;
+        }
+        /* Courses Table */
+        .courses-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .courses-table th, .courses-table td {
+            border: 1px solid #ccc;
+            padding: 12px;
+            text-align: left;
+            font-size: 14px;
+        }
+        .courses-table th {
+            background-color: #1a237e;
+            color: white;
+        }
+        .courses-table tr:nth-child(even) {
+            background-color: #f5f5f5;
+        }
+        /* Image Gallery */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        .gallery-item {
+            width: 300px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        .gallery-item .caption {
+            padding: 10px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            background-color: #f5f5f5;
+        }
+        /* Top Recruiters */
+        .recruiters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 15px;
+        }
+        .recruiter-card {
+            width: 180px;
+            padding: 20px;
+            text-align: center;
+            background-color: #f5f7ff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            font-weight: bold;
+            font-size: 16px;
+            color: #1a237e;
+        }
+        /* Footer */
+        .footer {
+            background-color: #1a237e;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>Marwadi University</h1>
+        <nav>
+            <a href="#vision">Vision & Mission</a>
+            <a href="#pso">PSOs</a>
+            <a href="#courses">Courses</a>
+            <a href="#gallery">Gallery</a>
+            <a href="#recruiters">Recruiters</a>
+        </nav>
+    </div>
+
+    <!-- Banner -->
+    <div class="banner">
+        <h2>Faculty of Engineering and Technology</h2>
+        <p>Department of Computer Engineering - Building Tomorrow's Innovators</p>
+    </div>
+
+    <!-- Vision and Mission -->
+    <div class="section" id="vision">
+        <h2>Vision & Mission</h2>
+        <div class="vm-container">
+            <div class="vm-box">
+                <h3>Vision</h3>
+                <p>To be a globally recognized department that produces competent computer engineers capable of providing innovative solutions to real-world problems, contributing to the advancement of technology and society.</p>
+            </div>
+            <div class="vm-box">
+                <h3>Mission</h3>
+                <ul>
+                    <li>To provide quality education in Computer Engineering through innovative teaching-learning practices.</li>
+                    <li>To foster research aptitude and develop problem-solving skills among students.</li>
+                    <li>To build industry-academia partnerships for real-world exposure.</li>
+                    <li>To inculcate ethical values and professional attitudes in students.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Program Specific Outcomes -->
+    <div class="section" id="pso">
+        <h2>Program Specific Outcomes (PSOs)</h2>
+        <ul class="pso-list">
+            <li>Apply knowledge of computing fundamentals, computing specialization, and mathematics to design and develop software solutions for real-world problems.</li>
+            <li>Analyze, design, and implement computer-based systems, processes, or programs to meet desired needs within realistic constraints.</li>
+            <li>Use modern tools, techniques, and methodologies necessary for computing practice and develop applications in emerging technologies such as AI, Machine Learning, Data Science, and Web Technologies.</li>
+        </ul>
+    </div>
+
+    <!-- Courses Offered -->
+    <div class="section" id="courses">
+        <h2>Courses Offered</h2>
+        <table class="courses-table">
+            <tr>
+                <th>Sr. No.</th>
+                <th>Program</th>
+                <th>Duration</th>
+                <th>Intake</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>B.Tech in Computer Engineering</td>
+                <td>4 Years</td>
+                <td>120</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>B.Tech in Information Technology</td>
+                <td>4 Years</td>
+                <td>60</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>B.Tech in AI & Machine Learning</td>
+                <td>4 Years</td>
+                <td>60</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>M.Tech in Computer Engineering</td>
+                <td>2 Years</td>
+                <td>18</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>Diploma in Computer Engineering</td>
+                <td>3 Years</td>
+                <td>60</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>Ph.D. in Computer Engineering</td>
+                <td>3-5 Years</td>
+                <td>10</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- Image Gallery of Events -->
+    <div class="section" id="gallery">
+        <h2>Image Gallery of Events</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://picsum.photos/seed/techfest/400/300" alt="Tech Fest">
+                <div class="caption">Annual Tech Fest 2025</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/seed/hackathon/400/300" alt="Hackathon">
+                <div class="caption">National Hackathon</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/seed/workshop/400/300" alt="Workshop">
+                <div class="caption">AI/ML Workshop</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/seed/seminar/400/300" alt="Guest Lecture">
+                <div class="caption">Industry Guest Lecture</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/seed/sports2/400/300" alt="Sports Day">
+                <div class="caption">Sports Day 2025</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://picsum.photos/seed/convocation/400/300" alt="Convocation">
+                <div class="caption">Convocation Ceremony</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Recruiters -->
+    <div class="section" id="recruiters">
+        <h2>Top Recruiters</h2>
+        <div class="recruiters">
+            <div class="recruiter-card">TCS</div>
+            <div class="recruiter-card">Infosys</div>
+            <div class="recruiter-card">Wipro</div>
+            <div class="recruiter-card">Cognizant</div>
+            <div class="recruiter-card">Deloitte</div>
+            <div class="recruiter-card">Accenture</div>
+            <div class="recruiter-card">Google</div>
+            <div class="recruiter-card">Amazon</div>
+            <div class="recruiter-card">Microsoft</div>
+            <div class="recruiter-card">HCL</div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>&copy; 2025 Marwadi University, Rajkot - Faculty of Engineering and Technology</p>
+        <p>Department of Computer Engineering | Phone: +91 281 2999500</p>
+    </div>
+
+</body>
+</html>
